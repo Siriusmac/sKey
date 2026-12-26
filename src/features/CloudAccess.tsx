@@ -1,3 +1,4 @@
+import { migrateStorageKey } from '../lib/storageCompatibility'
 import { currentSubscription, disablePush, resolvePush } from '../lib/webPush'
 import {
   ArrowRight, Check, Copy, Landmark, LoaderCircle, LockKeyhole, Mail, Plus, UserCheck, UserX, UsersRound,
@@ -1271,11 +1272,5 @@ async function loadPlatformAdminUsers(supabase: ReturnType<typeof getSupabase>):
 }
 
 function activeFamilyKey(userId: string) {
-  const key = `skey:active-family:${userId}`
-  const previousKey = `valar-morghulis:active-family:${userId}`
-  if (localStorage.getItem(key) === null) {
-    const previousValue = localStorage.getItem(previousKey)
-    if (previousValue !== null) localStorage.setItem(key, previousValue)
-  }
-  return key
+  return migrateStorageKey(`active-family:${userId}`)
 }

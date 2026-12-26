@@ -198,29 +198,23 @@ pnpm dev
 
 ## Deploy su Cloudflare
 
-L'app è configurata come SPA statica su Cloudflare Pages. Dopo aver effettuato
-l'accesso a Cloudflare con Wrangler, assicurati che
-`.env.production.local` contenga `VITE_SUPABASE_URL` e
-`VITE_SUPABASE_ANON_KEY`, quindi:
+La produzione è [www.skeyapp.com](https://www.skeyapp.com/). La repository
+[Siriusmac/sKey](https://github.com/Siriusmac/sKey) usa il ramo `main`.
+In Tophost il CNAME `www` punta a `skey-app.pages.dev`. DNS e posta restano
+presso Tophost. Il progetto Cloudflare Pages da aggiornare è **skey-app**.
 
-```bash
-pnpm cloudflare:check
-pnpm cloudflare:deploy
-```
+Configurare `.env.production.local` con `VITE_SUPABASE_URL` e
+`VITE_SUPABASE_ANON_KEY`. Eseguire `pnpm run cloudflare:check` e seguire
+[la procedura per il caricamento manuale](HANDOFF.md). Il controllo verifica
+la configurazione Supabase, limita i singoli chunk a 500 kB e prepara il
+worker dei reindirizzamenti. Caricare solo il contenuto di `dist/`.
 
-`cloudflare:check` interrompe il rilascio se la build non contiene la
-configurazione Supabase oppure produce un chunk JavaScript superiore a 500 kB,
-evitando di pubblicare accidentalmente la modalità locale o di reintrodurre un
-bundle iniziale eccessivo.
-
-Produzione: [www.skeyapp.com](https://www.skeyapp.com/). Il dominio
-personalizzato è attivo sul progetto Cloudflare Pages e in Tophost il CNAME
-`www` punta al sottodominio storico `valar-morghulis-web.pages.dev`. Il progetto
-Pages si chiama `skey`, ma Cloudflare non consente di cambiare il sottodominio
-`*.pages.dev` di un progetto esistente.
-`valarmorghulis.it` resta collegato alla stessa applicazione e il middleware
-Pages lo reindirizza permanentemente al nuovo host, conservando percorso e
-parametri. DNS ed email restano presso Tophost.
+Il browser mantiene i dati separati per origine. Usare il dominio ufficiale
+anche per l’installazione sulla schermata Home. Non cancellare i dati dei
+vecchi indirizzi prima di aver verificato le copie locali e le code in attesa.
+La compatibilità con i vecchi identificativi è isolata in
+`src/lib/storageCompatibility.ts`. I valori attuali hanno la precedenza e
+le copie preesistenti restano disponibili sul dispositivo.
 
 Il backend gestisce account, appartenenze multiple, ruoli per famiglia, inviti e
 conti condivisi. La famiglia attiva, oppure la vista solo personale, viene

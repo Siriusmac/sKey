@@ -1,6 +1,28 @@
 # Handoff — sKey
 
-Aggiornato il 25 dicembre 2026.
+Aggiornato il 26 dicembre 2026.
+
+## Produzione sKey — 26 dicembre 2026
+
+Il progetto Pages di produzione è **skey-app**, distribuzione iniziale
+`1badfd89`. La repository è [Siriusmac/sKey](https://github.com/Siriusmac/sKey).
+Il dominio ufficiale rimane [www.skeyapp.com](https://www.skeyapp.com/).
+Il CNAME www su entrambi i DNS autoritativi di Tophost punta a skey-app.pages.dev.
+Il progetto Pages denominato `skey` è quello precedente. Non pubblicarvi più
+la versione di produzione. Le note datate precedenti descrivono lo storico.
+
+Il vecchio Pages gestisce i link storici e conserva l'accesso all'app
+sull'origine precedente se rileva sessioni o dati locali. Il Worker della
+prima demo offre il download delle copie v1, v2 e v3 dal browser originale.
+Non rimuovere questi indirizzi finché servono al recupero. Le copie locali
+non vengono inviate al server né importate automaticamente.
+
+Nessuna variazione al database, alle identità Supabase o alle chiavi push.
+Conservare il supporto di lettura degli spazi locali precedenti, anche per
+i dispositivi offline. Il browser non condivide lo storage tra host distinti.
+La build include l’allineamento dei conti su smartphone e il contrasto
+dell’avviso di recupero in modalità scura. Verificati 450 test e 46 file pubblici.
+
 
 ## Saldi, report e notifiche — 25 dicembre 2026
 
@@ -25,9 +47,9 @@ bloccato lo scambio del codice OAuth anche dopo il consenso in Safari.
    e la build con `pnpm run cloudflare:check`. Fermarsi se il controllo fallisce.
 2. Preparare uno ZIP dei contenuti di `dist/`, con `index.html` alla radice.
    Escludere sorgenti, credenziali e file di ambiente. Non versionare lo ZIP.
-3. In Safari aprire Cloudflare → Workers e Pages → `skey` → Crea distribuzione.
+3. In Safari aprire Cloudflare → Workers e Pages → `skey-app` → Crea distribuzione.
    Selezionare Produzione, caricare lo ZIP, verificare i file e scegliere
-   Salva e distribuisci. Il sottodominio storico è `valar-morghulis-web.pages.dev`.
+   Salva e distribuisci. Il sottodominio è `skey-app.pages.dev`.
 4. Verificare che il dominio pubblico serva gli stessi asset della build locale.
    Controllare anche il reindirizzamento dei vecchi domini con percorso e query.
 
@@ -45,7 +67,7 @@ centratura verticale delle date. Verifica visiva in Safari ancora da completare.
 ## Bacheca, elenchi e impostazioni — 25 dicembre 2026
 
 Base del rilascio web su `main` al commit `56edc27`, pubblicato su
-[Cloudflare Pages](https://75900fb4.valar-morghulis-web.pages.dev).
+Cloudflare Pages (75900fb4).
 Il progetto di produzione è `skey` su [www.skeyapp.com](https://www.skeyapp.com/).
 Nessuna migrazione o modifica al client Apple.
 
@@ -72,7 +94,7 @@ la resa dei campi data in Safari su iPhone e iPad reali.
 ## Allineamento ottico e stato della webapp — 25 dicembre 2026
 
 Il rilascio precedente su [www.skeyapp.com](https://www.skeyapp.com/) è
-`ebff16f` su `main`, [deploy Cloudflare Pages 7b02690f](https://7b02690f.valar-morghulis-web.pages.dev).
+`ebff16f` su `main`, deploy Cloudflare Pages 7b02690f (7b02690f).
 Il progetto Pages si chiama `skey`. Il sottodominio storico è rimasto invariato.
 
 In `src/glass.css`, `--optical-inset` imposta un rientro di 5 px sui testi
@@ -190,7 +212,7 @@ familiari reali non collaudati.
 L’utente conferma che la riparazione dello spazio ha tolto il blocco, ma segnala
 un nuovo avviso a ogni ripresa dopo pochi secondi, risolto premendo “Carica dati
 aggiornati”. Ultimo rilascio ufficiale: 47c7aab su www.skeyapp.com, deployment
-https://8c20ed32.valar-morghulis-web.pages.dev (hash verificati nel rilascio).
+`8c20ed32` (hash verificati nel rilascio).
 
 Riproduzione PRIMA della correzione: due test falliscono quando il contesto
 autenticato viene ricreato senza modifiche finanziarie. L’effetto di persistenza
@@ -279,7 +301,7 @@ Le revisioni diventano utilizzabili per scrivere solo dopo la lettura completa;
 controllo e decisione di blocco sono serializzati prima dei salvataggi accodati.
 Backend, migrazioni e client Apple invariati. L’utente ha autorizzato commit,
 push e deploy della correzione web dopo il collaudo. Recupero password precedente pubblicato con c895713 su
-https://a1e99c2f.valar-morghulis-web.pages.dev e www.skeyapp.com (hash verificati).
+`a1e99c2f` e www.skeyapp.com (hash verificati).
 Collaudo locale: 363 test in 45 file; Chrome con API fittizie a 1280 e 390 pixel,
 conflitto tra due schede e recupero da risposta nulla senza ciclo alla riapertura.
 Dettagli e limiti: docs/sincronizzazione-sessioni.md.
@@ -363,7 +385,7 @@ Build pulita eseguita da /tmp/skey-graphics-release.ygma2e, clone locale del
 commit con dipendenze condivise e solo config pubblica produzione ignorata.
 340 test/43 file, lint e cloudflare:check superati sulla copia di rilascio;
 350 test/45 file superati sul checkout che include il recupero non pubblicato.
-Deploy https://870cf8f8.valar-morghulis-web.pages.dev sul progetto Cloudflare skey,
+Deploy `870cf8f8` sul progetto Cloudflare skey,
 dominio www.skeyapp.com, nessun cambio backend/Apple/SMTP. Asset JS/CSS e badge
 confrontati byte per byte tra build pulita, deploy e dominio ufficiale HTTP 200;
 entry index-DDRl0gVu.js, CSS index-C-gdy4cL.css. File PasswordRecovery assente
@@ -414,12 +436,12 @@ statement_timeout 60s, con registrazione della versione nella stessa transazione
 Nessun movimento riscritto o cancellato. Il frontend v2 va pubblicato subito
 dopo; le vecchie schede devono ricaricare per salvare. Client Apple invariato.
 Il progetto Cloudflare corrente si chiama skey e mantiene i domini esistenti
-valar-morghulis-web.pages.dev e www.skeyapp.com; nessun Git Provider collegato.
+Pages e www.skeyapp.com; nessun Git Provider collegato.
 339 test, lint, cloudflare:check e diff-check ripetuti con successo; Git allineato
 a origin/main prima del commit. Le sezioni sotto registrano sviluppo e collaudi
 precedenti: le indicazioni “non pubblicato” descrivono lo stato storico.
 Commit funzionale cdb9d913942b021bd7698c1706f07ce63ff52093 inviato a origin/main.
-Deploy web completato: https://0c897cd9.valar-morghulis-web.pages.dev.
+Deploy web completato: `0c897cd9`.
 Dominio ufficiale https://www.skeyapp.com HTTP 200: gli asset di ingresso JS/CSS
 corrispondono byte per byte alla build locale e al deploy. Entry index-L9qxQItx.js
 include save_app_data_snapshot_v2. Pagina anonima di accesso renderizzata senza
@@ -440,7 +462,7 @@ persistente da 6ad9176. Origin GitHub corretto; nessun nuovo commit/push/deploy.
 La copia temporanea /tmp/skey-security-publish.DjVBig contiene una prima versione
 intermedia: non usarla per il prossimo rilascio. Il checkout originale con
 modifiche aziendali/admin/email resta intatto. Online è ancora il rilascio MFA
-6ad9176 verificato su www.skeyapp.com e 55632f37.valar-morghulis-web.pages.dev.
+6ad9176 verificato su www.skeyapp.com e `55632f37`.
 
 Nuova migration preparata 20261022120000_guard_obsolete_snapshot_writers.sql:
 introduce save_app_data_snapshot_v2 con controllo MFA esplicito e delega alla
@@ -717,13 +739,9 @@ l'assenza di overflow orizzontale e di errori o avvisi in console.
 
 ## Nome progetto Cloudflare Pages — 28 settembre
 
-Il progetto Cloudflare Pages esistente è stato rinominato da
-`valar-morghulis-web` a `skey` e `wrangler.jsonc` è stato allineato. La rinomina
-non cambia il sottodominio assegnato alla creazione: Cloudflare continua a
-servire il progetto su `valar-morghulis-web.pages.dev` e dichiara che un
-`*.pages.dev` diverso richiede la cancellazione e ricreazione del progetto.
-I domini personalizzati `www.skeyapp.com` e `www.valarmorghulis.it` restano
-associati al progetto esistente.
+Il progetto precedente era stato rinominato in `skey`. La rinomina non
+cambia il sottodominio assegnato alla creazione. Per la produzione attuale
+seguire le istruzioni in apertura.
 
 ## Ricerca e report web — sviluppo locale del 28 settembre
 
@@ -1424,16 +1442,9 @@ Per pubblicare, seguire la procedura Safari a inizio documento. Il file locale i
 contenere `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`: senza questi valori il
 controllo fallisce prima del deploy, impedendo di pubblicare la modalità demo.
 
-Produzione: `https://www.skeyapp.com/`. Il dominio è attivo nei Custom domains
-del progetto Pages esistente e in Tophost il CNAME `www` punta al sottodominio
-storico `valar-morghulis-web.pages.dev`, che Cloudflare non consente di rinominare
-in-place. Il segreto Supabase `APP_URL`, il Site URL Auth
-e la relativa allow list usano il nuovo indirizzo; il vecchio dominio resta
-temporaneamente consentito nella allow list durante la transizione.
-Il middleware `functions/_middleware.js` reindirizza permanentemente
-`valarmorghulis.it`, con e senza `www`, verso `www.skeyapp.com`, conservando
-percorso e query. I record DNS relativi alla posta e i nameserver Tophost non
-sono stati modificati.
+Il dominio ufficiale rimane `https://www.skeyapp.com/`. Conservare lo stesso
+indirizzo per APP_URL, Supabase Auth e i link di recupero. Il cambio di
+progetto Pages non richiede modifiche a posta o nameserver.
 
 ## Rilascio del 9 settembre 2026
 

@@ -1293,14 +1293,16 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
   .accounts-page .accounts-heading { flex-direction: column; gap: 20px; }
   .accounts-page .heading-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .accounts-page .heading-actions .button { min-height: 46px; justify-content: center; white-space: nowrap; }
-  .accounts-page .management-row { min-height: 92px; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-template-areas: "icon info value" "icon action value"; column-gap: 12px; row-gap: 5px; padding: 14px 0; }
+  .accounts-page .management-row { min-height: 92px; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-template-areas: "icon info value" "icon action value"; align-items: start; column-gap: 12px; row-gap: 5px; padding: 14px 0; }
   .accounts-page .management-row__icon { grid-area: icon; }
-  .accounts-page .management-row__info { grid-area: info; min-width: 0; }
+  .accounts-page .management-row__info { grid-area: info; min-width: 0; overflow-wrap: anywhere; }
+  .accounts-page .account-family-sharing { min-width: 0; }
+  .accounts-page .reimbursement-privacy-note { align-items: flex-start; }
   .accounts-page .management-row__info strong { font-size: 17px; }
   .accounts-page .management-row__info small { line-height: 1.35; }
   .accounts-page .management-row__actions { grid-area: action; justify-self: start; flex-wrap: wrap; gap: 8px 12px; }
   .accounts-page .management-row .detail-button { justify-self: start; }
-  .accounts-page .management-row__value { grid-area: value; align-self: center; margin: 0; padding: 0; text-align: right; }
+  .accounts-page .management-row__value { grid-area: value; margin: 0; padding: 0; text-align: right; }
   .accounts-page .management-row__value b { font-size: 17px; white-space: nowrap; }
   .balance-impact-choice { grid-template-columns: 1fr; }
   .balance-impact-choice > p { grid-column: auto; }
@@ -1540,12 +1542,13 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
 .auth-passkey-feedback p { margin-block: 8px; font-size: inherit; }
 .auth-passkey-feedback .text-button { color: inherit; text-decoration: underline; min-height: 44px; text-align: left; }
 .auth-passkey-feedback:focus { outline: 2px solid var(--danger); outline-offset: 3px; }
-.sync-protection { position: fixed; z-index: 10000; inset: auto 16px 24px; margin: auto; max-width: 640px; max-height: calc(100dvh - 48px); overflow: auto; padding: 24px; border: 2px solid var(--accent); border-radius: 20px; background: var(--warning-soft); color: #202b39; box-shadow: 0 12px 60px #0004; }
+.sync-protection { position: fixed; z-index: 10000; inset: auto 16px 24px; margin: auto; max-width: 640px; max-height: calc(100dvh - 48px); overflow: auto; padding: 24px; border: 2px solid var(--accent); border-radius: 20px; background: var(--warning-soft); color: var(--ink); box-shadow: 0 12px 60px #0004; }
 .sync-protection h2 { font-size: 1.25rem; margin: 0 0 12px; }
 .sync-protection p { margin: 0 0 12px; line-height: 1.5; }
 .sync-protection .form-actions { flex-wrap: wrap; }
-.sync-storage-repair { margin-top: 20px; padding-top: 16px; border-top: 1px solid #d8c6ab; }
-.sync-storage-repair summary { cursor: pointer; margin-bottom: 12px; }
+.sync-protection .button:disabled { opacity: 1; background: var(--sand); color: var(--muted); box-shadow: none; }
+.sync-storage-repair { margin-top: 20px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--warning) 40%, transparent); }
+.sync-protection summary { cursor: pointer; margin-bottom: 12px; }
 .sync-storage-repair label { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; }
 .sync-storage-repair input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 3px; }
 @media (max-width: 640px) { .sync-protection .form-actions { display: grid; grid-template-columns: 1fr; } }

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { onRequest } from './_middleware.js'
 
 describe('redirect dominio storico', () => {
-  it.each(['valarmorghulis.it', 'www.valarmorghulis.it'])(
+  it.each(['legacy.example.org', 'www.legacy.example.org'])(
     'reindirizza %s sul dominio sKey conservando percorso e query',
     async (host) => {
       const next = vi.fn()
@@ -17,12 +17,12 @@ describe('redirect dominio storico', () => {
     },
   )
 
-  it('lascia proseguire le richieste sul nuovo dominio', async () => {
+  it.each(['www.skeyapp.com', 'skey-app.pages.dev', 'preview.skey-app.pages.dev'])('serve %s senza loop', async (host) => {
     const expected = new Response('ok')
     const next = vi.fn().mockResolvedValue(expected)
 
     await expect(onRequest({
-      request: new Request('https://www.skeyapp.com/guida'),
+      request: new Request(`https://${host}/guida`),
       next,
     })).resolves.toBe(expected)
   })

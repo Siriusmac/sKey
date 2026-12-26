@@ -1,3 +1,4 @@
+import { previousStorageKey } from './storageCompatibility'
 import { describe, expect, it, vi } from 'vitest'
 import { addMonthsISO, todayISO } from './format'
 import { createStarterData } from './seed'
@@ -35,7 +36,7 @@ describe('persistenza dei dati operativi', () => {
       getItem: (key: string) => values.get(key) ?? null,
       setItem: (key: string, value: string) => values.set(key, value),
     })
-    localStorage.setItem('valar-morghulis:v3', JSON.stringify({
+    localStorage.setItem(previousStorageKey('v3'), JSON.stringify({
       ...createStarterData('user-1', [sharedAccount]),
       movements: [movement],
     }))

@@ -1,3 +1,4 @@
+import { migrateStorageKey, migrateWorkspace } from './lib/storageCompatibility'
 import { ArrowRight, CheckCircle2, LoaderCircle, Scale } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AppShell } from './components/AppShell'
@@ -103,7 +104,7 @@ function FinanceApp({ cloud }: { cloud?: FamilySession }) {
     let previous = base
     try {
       previous = sessionStorage.getItem(`${base}:workspace`) ?? base
-      migrateBrowserStorageKey(`valar-morghulis:family:${cloud.familyId}:user:${cloud.user.id}:v3`, base)
+      migrateWorkspace(cloud.familyId, cloud.user.id)
       const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
       return { key: createCloudWorkspace(base, navigation?.type === 'reload'), initialKey: undefined, failed: false }
     } catch {
@@ -1052,22 +1053,7 @@ function FeatureLoading({ compact = false }: { compact?: boolean }) {
 }
 
 function cloudImportKey(familyId: string, userId: string) {
-  const key = `skey:cloud-imported:${familyId}:${userId}:v1`
-  migrateBrowserStorageKey(`valar-morghulis:cloud-imported:${familyId}:${userId}:v1`, key)
-  return key
-}
-
-function migrateBrowserStorageKey(previousKey: string, nextKey: string) {
-  if (localStorage.getItem(nextKey) === null) {
-    const previousValue = localStorage.getItem(previousKey)
-    if (previousValue !== null) localStorage.setItem(nextKey, previousValue)
-  }
-
-  const pendingSuffix = ':cloud-sync-pending'
-  const previousPending = localStorage.getItem(`${previousKey}${pendingSuffix}`)
-  if (previousPending !== null && localStorage.getItem(`${nextKey}${pendingSuffix}`) === null) {
-    localStorage.setItem(`${nextKey}${pendingSuffix}`, previousPending)
-  }
+  return migrateStorageKey(`cloud-imported:${familyId}:${userId}:v1`)
 }
 
 function browserIsOffline() {
