@@ -30,7 +30,7 @@
 .home .dashboard-notifications__grid { grid-template-columns: 1fr; gap: 0; }
 .home .home-line b { border-radius: 20px; padding: 3px 9px; color: var(--accent); background: var(--accent-soft); font-size: .85rem; }
 .home .dashboard-notification { background: transparent; padding: 11px 0; border: 0; border-radius: 0; }
-.home .dashboard-notification strong { font-size: .95rem; }
+.home .dashboard-notification > span:not(.budget-alert-donut) > strong { font-size: .95rem; }
 .home .dashboard-notification small { font-size: .84rem; white-space: normal; }
 .home .dashboard-notification .text-button { font-size: .82rem; min-height: 44px; color: var(--accent); }
 .home .dashboard-notification--exceeded strong { color: var(--danger); }
