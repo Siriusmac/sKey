@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useState } from 'react'
 import type { PageId } from '../types'
-import { AccountSettings } from '../features/AccountSettings'
+import { AppSettings } from '../features/AppSettings'
 import { AppShell } from './AppShell'
 import { users } from '../lib/seed'
 
@@ -17,7 +17,7 @@ function setMobile(matches: boolean) {
 describe('AppShell sidebar', () => {
   it('apre il dialogo di navigazione mobile e comunica la pagina corrente', () => {
     setMobile(true)
-    const { container } = render(<AppShell page="dashboard" user={users[0]} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
+    const { container } = render(<AppShell page="dashboard" onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
     const sidebar = container.querySelector('dialog')!
     const showModal = sidebar.showModal = vi.fn(() => { sidebar.open = true })
     const close = sidebar.close = vi.fn(() => {
@@ -57,7 +57,7 @@ describe('AppShell sidebar', () => {
 
   it('mantiene navigabile la sidebar desktop chiusa', () => {
     setMobile(false)
-    const { container } = render(<AppShell page="dashboard" user={users[0]} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
+    const { container } = render(<AppShell page="dashboard" onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
     const sidebar = container.querySelector('aside')!
     expect(sidebar.hasAttribute('inert')).toBe(false)
     expect(sidebar.hasAttribute('aria-hidden')).toBe(false)
@@ -65,7 +65,7 @@ describe('AppShell sidebar', () => {
 
   it('mostra sotto il logo il totale aggregato degli utenti iscritti', () => {
     setMobile(false)
-    render(<AppShell page="dashboard" user={users[0]} registeredUserCount={27} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
+    render(<AppShell page="dashboard" registeredUserCount={27} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
 
     expect(screen.getByText('27 utenti stanno utilizzando questa app')).toBeTruthy()
   })
@@ -73,7 +73,7 @@ describe('AppShell sidebar', () => {
   it('mostra lo stato cloud e permette di riprovare un salvataggio fallito', () => {
     setMobile(false)
     const onRetrySync = vi.fn()
-    render(<AppShell page="dashboard" user={users[0]} syncStatus="error" onRetrySync={onRetrySync} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
+    render(<AppShell page="dashboard" syncStatus="error" onRetrySync={onRetrySync} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>Contenuto</AppShell>)
 
     fireEvent.click(screen.getByRole('button', { name: 'Riprova sincronizzazione' }))
     expect(screen.getByText('Sincronizzazione non riuscita')).toBeTruthy()
@@ -85,8 +85,8 @@ it('personalizza le quattro posizioni, le scambia e le conserva per utente', () 
   setMobile(true)
   function Profile({ user }: { user: typeof users[number] }) {
     const [prefs, setPrefs] = useState<Record<string, PageId[]>>({})
-    return <AppShell page="account" user={user} mobilePages={prefs[user.id]} onMobilePagesChange={ids => setPrefs({ ...prefs, [user.id]: ids })} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>
-      <AccountSettings user={user} />
+    return <AppShell page="settings" mobilePages={prefs[user.id]} onMobilePagesChange={ids => setPrefs({ ...prefs, [user.id]: ids })} onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>
+      <AppSettings />
     </AppShell>
   }
   const { rerender } = render(<Profile user={users[0]} />)
@@ -103,4 +103,49 @@ it('personalizza le quattro posizioni, le scambia e le conserva per utente', () 
   expect(labels()).toEqual(custom)
   fireEvent.click(screen.getByRole('button', { name: 'Ripristina barra predefinita' }))
   expect(labels()).toEqual(standard)
+})
+
+it('separa le impostazioni dal profilo e sincronizza il tasto rapido con il tema salvato', () => {
+  setMobile(false)
+  const onPageChange = vi.fn()
+  render(<AppShell page="settings" onMobilePagesChange={vi.fn()} onPageChange={onPageChange} onAddMovement={vi.fn()} onLogout={vi.fn()}>
+    <AppSettings />
+  </AppShell>)
+  const button = (name: string) => screen.getByRole('button', { name })
+  expect(button('Impostazioni app').getAttribute('aria-current')).toBe('page')
+  fireEvent.click(button('Gestisci account e famiglie'))
+  expect(onPageChange).toHaveBeenLastCalledWith('account')
+  fireEvent.click(button('Impostazioni app'))
+  expect(onPageChange).toHaveBeenLastCalledWith('settings')
+  for (const name of ['Barra smartphone', 'Notifiche su questo dispositivo', 'Passkey e autenticatore']) {
+    expect(screen.getByRole('heading', { name })).toBeTruthy()
+  }
+  expect(button('Automatico').getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(button('Scuro'))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(localStorage.getItem('skey:appearance')).toBe('dark')
+  fireEvent.click(button('Cambia aspetto'))
+  expect(button('Chiaro').getAttribute('aria-pressed')).toBe('true')
+  expect(localStorage.getItem('skey:appearance')).toBe('light')
+  fireEvent.click(button('Automatico'))
+  expect(document.documentElement.dataset.theme).toBeUndefined()
+  expect(localStorage.getItem('skey:appearance')).toBeNull()
+})
+
+it.each([true, false])('mostra di default la scorciatoia e consente di nasconderla senza cambiare tema (mobile %s)', mobile => {
+  setMobile(mobile)
+  render(<AppShell page="settings" onPageChange={vi.fn()} onAddMovement={vi.fn()} onLogout={vi.fn()}>
+    <AppSettings />
+  </AppShell>)
+  const checkbox = screen.getByRole('checkbox', { name: 'Mostra pulsante chiaro/scuro' }) as HTMLInputElement
+  const shortcut = () => screen.queryByRole('button', { name: 'Cambia aspetto' })
+  expect(checkbox.checked).toBe(true)
+  expect(shortcut()).toBeTruthy()
+  fireEvent.click(checkbox)
+  expect(shortcut()).toBeNull()
+  expect(localStorage.getItem('skey:showAppearanceToggle')).toBe('false')
+  expect(screen.getByRole('button', { name: 'Automatico' }).getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(checkbox)
+  expect(shortcut()).toBeTruthy()
+  expect(localStorage.getItem('skey:showAppearanceToggle')).toBe('true')
 })

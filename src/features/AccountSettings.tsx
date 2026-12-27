@@ -1,11 +1,8 @@
-import { WebPushSettings } from './WebPushSettings'
 import {
   AlertTriangle, Check, ChevronRight, Download, KeyRound, Landmark, Mail, Plus, RefreshCw, ShieldCheck,
-  Smartphone, Trash2, UserRound, UserRoundCog, UsersRound,
+  Trash2, UserRound, UserRoundCog, UsersRound,
 } from 'lucide-react'
-import { defaults, MobileNavigation } from '../components/mobileNavigation'
-import { useContext, useState } from 'react'
-import { SecurityMethods } from './SecurityMethods'
+import { useState } from 'react'
 import { PERSONAL_WORKSPACE_ID, type FamilyMember, type FamilySession } from './CloudAccess'
 import type { PlatformAdminUserOverview } from './CloudAccess'
 import { downloadAccountExport, type ExportFormat } from '../lib/exportData'
@@ -29,8 +26,6 @@ export function AccountSettings({ user, cloud, data, onDownloadRecovery, persona
         <UserRoundCog />
         <div><h2>{user.name}</h2><p>La gestione dell’account è disponibile quando l’app è collegata al servizio cloud.</p></div>
       </section>
-      <BarSettings />
-        <WebPushSettings />
       {onDownloadRecovery && <RecoveryDownload onDownload={onDownloadRecovery} />}
     </div>
   }
@@ -52,8 +47,6 @@ export function AccountSettings({ user, cloud, data, onDownloadRecovery, persona
           defaultMovementAccountId={defaultMovementAccountId}
           onSave={onDefaultMovementAccountChange}
         /> : null}
-        <BarSettings />
-        <WebPushSettings />
         <SecuritySettings cloud={cloud} />
       </div>
       <div className="settings-column settings-column--family">
@@ -63,7 +56,6 @@ export function AccountSettings({ user, cloud, data, onDownloadRecovery, persona
         {onDownloadRecovery && <RecoveryDownload onDownload={onDownloadRecovery} />}
         <AccountDeletion cloud={cloud} />
       </div>
-      <SecurityMethods api={cloud.security} />
     </div>
   </div>
 }
@@ -514,28 +506,4 @@ function splitUserName(fullName: string) {
 
 function formatInvitationDate(value: string) {
   return new Intl.DateTimeFormat('it-IT').format(new Date(value))
-}
-
-function BarSettings() {
-  const bar = useContext(MobileNavigation)
-  if (!bar) return null
-  const { choices, selected, save } = bar
-  return <section className="settings-card">
-    <div className="settings-card__heading"><span><Smartphone /></span><div>
-      <h2>Barra smartphone</h2>
-      <p>Scegli le quattro voci da sinistra a destra. Se una voce è già presente, le due posizioni si scambiano.</p>
-    </div></div>
-    <div className="settings-form bar-settings">
-      {selected.map((id, index) => <label key={index}>Posizione {index + 1}
-        <select value={id} onChange={event => {
-          const choice = choices.find(item => item.id === event.target.value)
-          if (choice) save(selected.map((item, position) => position === index ? choice.id : item === choice.id ? id : item))
-        }}>
-          {choices.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-        </select>
-      </label>)}
-    </div>
-    <p className="settings-card__note">Le preferenze si salvano automaticamente nel tuo profilo.</p>
-    <button type="button" className="text-button" onClick={() => save(defaults)}>Ripristina barra predefinita</button>
-  </section>
 }

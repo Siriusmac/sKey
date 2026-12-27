@@ -120,8 +120,8 @@ export function GuidePage() {
             <li>Per registrare una spesa o un’entrata, premi <strong>Aggiungi movimento</strong> in alto a destra. Sullo smartphone cerca il pulsante <strong>+</strong>.</li>
             <li>In <strong>Spese condivise</strong> scegli separatamente mese e anno. Il primo menu contiene sempre i dodici mesi. Passa da <strong>Per giorno</strong> a <strong>Per persona</strong> per confrontare gli importi anticipati dai familiari.</li>
             <li>Il saldo complessivo comprende tutti i mesi, anche quando cambi il periodo del grafico.</li>
-            <li>Apri il menu laterale per raggiungere tutte le sezioni. Puoi scegliere le quattro scorciatoie in basso sul telefono dal profilo, nella sezione <strong>Barra smartphone</strong>.</li>
-            <li>Premi la luna o il sole in alto per passare dal tema chiaro a quello scuro. La scelta resta sul dispositivo.</li>
+            <li>Apri il menu laterale per raggiungere tutte le sezioni. Puoi scegliere le quattro scorciatoie in basso sul telefono da <strong>Impostazioni app</strong>, nella sezione <strong>Barra smartphone</strong>.</li>
+            <li>Apri l’ingranaggio in fondo al menu e scegli <strong>Aspetto</strong>. Con <strong>Automatico</strong> sKey segue il tema del browser. Usa il sole per impostare il tema chiaro o la luna per quello scuro. Per nascondere questa scorciatoia, togli la spunta a <strong>Mostra pulsante chiaro/scuro</strong>. La scelta resta sul dispositivo.</li>
           </ul>
         </section>
 
@@ -335,13 +335,14 @@ export function GuidePage() {
         <section id="famiglia" className="guide-chapter">
           <ChapterHeading number="10" title="Account, famiglie e privacy" icon={ShieldCheck} />
           <p>
-            Seleziona il profilo per modificare nome, cognome, email e password e per
+            Seleziona l’icona della persona in fondo al menu per modificare nome, cognome, email e password e per
             gestire le famiglie. Puoi iniziare con la sola contabilità personale, creare
             più famiglie in seguito e avere un ruolo diverso in ciascuna.
           </p>
           <ul>
-            <li>Dal profilo scegli <strong>Notifiche su questo dispositivo</strong> e premi <strong>Attiva notifiche</strong>. Autorizza il browser e invia una prova. Su iPhone e iPad aggiungi prima sKey alla schermata Home e aprila dall’icona. Ripeti su ciascun dispositivo. Gli avvisi delle ricorrenze arrivano fino a tre giorni prima della scadenza.</li>
-            <li>Per personalizzare la <strong>Barra smartphone</strong>, apri il profilo in fondo al menu laterale. Scegli una voce per ciascuna delle quattro posizioni, da sinistra a destra. Se scegli una voce già presente, le due posizioni si scambiano.</li>
+            <li>Apri l’ingranaggio e vai a <strong>Passkey e autenticatore</strong> per gestire i metodi di accesso disponibili per il tuo account.</li>
+            <li>Da <strong>Impostazioni app</strong> scegli <strong>Notifiche su questo dispositivo</strong> e premi <strong>Attiva notifiche</strong>. Autorizza il browser e invia una prova. Su iPhone e iPad aggiungi prima sKey alla schermata Home e aprila dall’icona. Ripeti su ciascun dispositivo. Gli avvisi delle ricorrenze arrivano fino a tre giorni prima della scadenza.</li>
+            <li>Per personalizzare la <strong>Barra smartphone</strong>, apri l’ingranaggio in fondo al menu laterale. Scegli una voce per ciascuna delle quattro posizioni, da sinistra a destra. Se scegli una voce già presente, le due posizioni si scambiano.</li>
             <li>La scelta si salva nel tuo profilo. Puoi configurare la barra anche dal computer e ritrovarla sul telefono dopo la sincronizzazione. Per tornare alle quattro voci iniziali premi <strong>Ripristina barra predefinita</strong>.</li>
             <li>Gli amministratori possono rinominare la famiglia, invitare membri e reinviare o rimuovere inviti.</li>
             <li>L’amministratore può revocare l’accesso di un membro mantenendo invariati movimenti e quote storiche oppure eliminando i suoi record familiari e ricalcolando quelli rimasti. L’account personale del membro non viene cancellato.</li>

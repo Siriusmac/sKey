@@ -50,8 +50,8 @@
 .theme-toggle svg { width: 20px; display: var(--day); }
 .theme-toggle svg + svg { display: var(--night); }
 :root .sidebar { background: var(--surface); color: var(--ink); }
-:root .nav-item, :root .profile-mini { color: var(--ink); }
-:root .nav-item:hover, :root .profile-mini:hover { background: var(--track); }
+:root .nav-item { color: var(--ink); }
+:root .nav-item:hover { background: var(--track); }
 :root .nav-item[aria-current=page] { background: var(--accent-soft); color: var(--accent); border-radius: 12px; }
 :root .avatar { background: var(--accent-soft); color: var(--accent); }
 @media (max-width: 720px) {

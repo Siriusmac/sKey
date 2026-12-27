@@ -1,13 +1,13 @@
 import {
   BookOpen, Building2, CalendarClock, CheckCircle2, CloudOff, ContactRound, CreditCard, Gauge, HandCoins, LayoutDashboard,
-  LoaderCircle, LogOut, Moon, Sun, Menu, Plus, ReceiptText, RefreshCw, SearchCheck, Tag, Tags, X,
+  LoaderCircle, LogOut, Moon, Sun, Menu, Plus, ReceiptText, RefreshCw, SearchCheck, Settings, Tag, Tags, UserRound, X,
 } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { toggleAppearance } from '../lib/appearance'
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
+import { getShowAppearanceToggle, subscribeAppearance, toggleAppearance } from '../lib/appearance'
 import { observePageMotion } from './pageMotion'
 import { Brand } from './Brand'
 import type { CloudSyncStatus } from '../lib/cloudSync'
-import type { PageId, User } from '../types'
+import type { PageId } from '../types'
 
 import { validBar, MobileNavigation } from './mobileNavigation'
 
@@ -30,7 +30,6 @@ const mobileQuery = '(max-width: 720px)'
 interface Props {
   children: ReactNode
   page: PageId
-  user: User
   mobilePages?: PageId[]
   onMobilePagesChange?: (ids: PageId[]) => void
   registeredUserCount?: number
@@ -42,7 +41,8 @@ interface Props {
   onLogout: () => void
 }
 
-export function AppShell({ children, page, user, mobilePages, onMobilePagesChange, registeredUserCount, contactsEnabled = false, syncStatus, onRetrySync, onPageChange, onAddMovement, onLogout }: Props) {
+export function AppShell({ children, page, mobilePages, onMobilePagesChange, registeredUserCount, contactsEnabled = false, syncStatus, onRetrySync, onPageChange, onAddMovement, onLogout }: Props) {
+  const showToggle = useSyncExternalStore(subscribeAppearance, getShowAppearanceToggle)
   const choices = items.filter(item => item.id !== 'contacts' || contactsEnabled)
   const selected = validBar(mobilePages, choices)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -99,10 +99,10 @@ export function AppShell({ children, page, user, mobilePages, onMobilePagesChang
       ))}
     </nav>
     <div className="sidebar__footer">
-      <button type="button" className="profile-mini" aria-current={page === 'account' ? 'page' : undefined} onClick={() => selectPage('account')} aria-label="Gestisci account e famiglie" title="Gestisci account e famiglie">
-        <span className="avatar">{user.initials}</span>
-        <span><strong>{user.name}</strong><small>{user.email}</small></span>
-      </button>
+      <div className="sidebar__preferences">
+        <button type="button" className="nav-item" aria-current={page === 'settings' ? 'page' : undefined} onClick={() => selectPage('settings')} aria-label="Impostazioni app" title="Impostazioni app"><Settings aria-hidden="true" /></button>
+        <button type="button" className="nav-item" aria-current={page === 'account' ? 'page' : undefined} onClick={() => selectPage('account')} aria-label="Gestisci account e famiglie" title="Gestisci account e famiglie"><UserRound aria-hidden="true" /></button>
+      </div>
       <button className="nav-item" onClick={onLogout} aria-label="Esci" title="Esci"><LogOut aria-hidden="true" /><span>Esci</span></button>
     </div>
   </>
@@ -125,7 +125,7 @@ export function AppShell({ children, page, user, mobilePages, onMobilePagesChang
           <button className="icon-button menu-button" onClick={openMenu} aria-label="Apri menu" aria-expanded={menuOpen} aria-controls={drawerId}><Menu aria-hidden="true" /></button>
           <div className="mobile-brand"><Brand compact /></div>
           {syncStatus ? <SyncIndicator status={syncStatus} onRetry={onRetrySync} /> : null}
-          <button type="button" className="theme-toggle" aria-label="Cambia aspetto" title="Cambia aspetto" onClick={toggleAppearance}><Moon /><Sun /></button>
+          {showToggle && <button type="button" className="theme-toggle" aria-label="Cambia aspetto" title="Cambia aspetto" onClick={toggleAppearance}><Moon /><Sun /></button>}
           <button className="button button--primary topbar__action" onClick={onAddMovement}><Plus /> <span>Aggiungi movimento</span></button>
         </header>
         <div ref={observePageMotion} className="page-content" id={contentId} tabIndex={-1}>

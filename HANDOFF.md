@@ -2,6 +2,21 @@
 
 Aggiornato il 27 dicembre 2026.
 
+## Impostazioni app e account — 27 dicembre 2026
+
+L’ingranaggio in fondo al menu apre Impostazioni app (`?page=settings`).
+Qui si gestiscono aspetto, notifiche, barra smartphone, passkey e autenticatore.
+L’icona della persona apre Account e famiglie (`?page=account`), con dati
+personali, email e password, conto predefinito e gestione degli spazi.
+
+Automatico segue il tema del browser e rimuove la preferenza locale
+`skey:appearance`. Chiaro, Scuro e il tasto sole/luna salvano un tema fisso.
+«Mostra pulsante chiaro/scuro» è attivo di default. La scelta resta sul
+dispositivo in `skey:showAppearanceToggle` e non cambia il tema.
+In WebKit con dati demo sono stati verificati il cambio di tema e la
+persistenza della spunta dopo il ricaricamento a 320, 375 e 1440 px.
+Nessuna migrazione Supabase richiesta.
+
 ## Movimenti e Bacheca su desktop — 27 dicembre 2026
 
 In Condivise i riquadri affiancati di spese ed entrate distano 18 px.

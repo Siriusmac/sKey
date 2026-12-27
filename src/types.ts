@@ -1,5 +1,5 @@
 export type UserId = string
-export type PageId = 'dashboard' | 'movements' | 'scheduled' | 'reimbursements' | 'accounts' | 'budgets' | 'categories' | 'beneficiaries' | 'tags' | 'search-reports' | 'contacts' | 'guide' | 'account'
+export type PageId = 'dashboard' | 'movements' | 'scheduled' | 'reimbursements' | 'accounts' | 'budgets' | 'categories' | 'beneficiaries' | 'tags' | 'search-reports' | 'contacts' | 'guide' | 'settings' | 'account'
 export type MovementType = 'expense' | 'income'
 export type Scope = 'family' | 'personal'
 export type BankingOperationType = 'bank_transfer' | 'postal_order' | 'cbill' | 'f24' | 'pagopa'

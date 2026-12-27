@@ -42,6 +42,7 @@ const TagsPage = lazy(() => import('./features/ManagementPages').then((module) =
 const SearchReportsPage = lazy(() => import('./features/SearchReportsPage').then((module) => ({ default: module.SearchReportsPage })))
 const ScheduledPaymentsPage = lazy(() => import('./features/ScheduledPaymentsPage').then((module) => ({ default: module.ScheduledPaymentsPage })))
 const TransferForm = lazy(() => import('./features/TransferForm').then((module) => ({ default: module.TransferForm })))
+const AppSettings = lazy(() => import('./features/AppSettings').then((module) => ({ default: module.AppSettings })))
 const AccountSettings = lazy(() => import('./features/AccountSettings').then((module) => ({ default: module.AccountSettings })))
 const ContactsPage = lazy(() => import('./features/ContactsPage').then((module) => ({ default: module.ContactsPage })))
 const ReimbursementsPage = lazy(() => import('./features/ReimbursementsPage').then((module) => ({ default: module.ReimbursementsPage })))
@@ -126,7 +127,7 @@ function FinanceApp({ cloud }: { cloud?: FamilySession }) {
   const [userId, setUserId] = useState<UserId | null>(initialUserId)
   const [page, setPage] = useState<PageId>(() => {
     const requested = new URLSearchParams(window.location.search).get('page')
-    return ['dashboard', 'movements', 'scheduled', 'reimbursements', 'accounts', 'budgets', 'categories', 'beneficiaries', 'tags', 'search-reports', 'contacts', 'guide', 'account'].includes(requested ?? '') ? requested as PageId : 'dashboard'
+    return ['dashboard', 'movements', 'scheduled', 'reimbursements', 'accounts', 'budgets', 'categories', 'beneficiaries', 'tags', 'search-reports', 'contacts', 'guide', 'settings', 'account'].includes(requested ?? '') ? requested as PageId : 'dashboard'
   })
   const [modal, setModal] = useState<ModalState>(null)
   const [bankInstitutionRequest, setBankInstitutionRequest] = useState<BankInstitutionRequest | null>(null)
@@ -949,6 +950,7 @@ function FinanceApp({ cloud }: { cloud?: FamilySession }) {
     : page === 'search-reports' ? <SearchReportsPage members={appUsers} purchases={contactData.purchases} onRemoveFromHistory={(key) => setSettlementVisibility(key, 'removed')} onCancelReimbursement={cloud ? (id) => requestReimbursementChange(id, { kind: 'delete' }) : undefined} data={data} user={user} onRepeatMovement={repeatMovement} onEditMovement={(movement) => setModal({ type: 'movement', movement })} onDeleteMovement={deleteMovement} onDeleteReport={(reportId) => setData((current) => ({ ...current, searchReports: current.searchReports.filter((report) => report.id !== reportId) }))} onSaveReport={(report) => setData((current) => ({ ...current, searchReports: current.searchReports.some((item) => item.id === report.id) ? current.searchReports.map((item) => item.id === report.id ? report : item) : [...current.searchReports, report] }))} />
     : page === 'contacts' && cloud ? <ContactsPage data={data} user={user} contacts={contacts} invitations={contactData.invitations} purchases={contactData.purchases} onInvite={sendContactInvite} onWithdrawInvitation={withdrawContactInvite} onRemove={deleteContact} onRespond={respondToPurchase} onShowMovements={showMovements} />
     : page === 'guide' ? <GuidePage />
+    : page === 'settings' ? <AppSettings security={cloud?.security} />
     : <AccountSettings user={user} onDownloadRecovery={recoveryCopy || localArchives.length ? downloadRecoveryArchive : undefined} cloud={cloud} data={data} personalOnly={Boolean(cloud?.personalMode)} defaultMovementAccountId={defaultMovementAccountId} onDefaultMovementAccountChange={setDefaultMovementAccount} />
 
   const detailMovements = modal?.type === 'details' ? visibleMovements(data, user.id).filter(modal.filter).toSorted((a, b) => b.date.localeCompare(a.date)) : []
@@ -1033,7 +1035,7 @@ function FinanceApp({ cloud }: { cloud?: FamilySession }) {
   return <>
     <SyncProtection conflict={cloudSyncStatus === 'conflict'} checking={Boolean(cloud && checkingRemote)} error={recoveryError} storageIssue={storageIssue} onDownload={() => downloadLocalCopy()} onReload={() => void recoverLatest()} onRepair={() => void repairLocalSpace()} />
     <div key={viewGeneration} inert={Boolean(cloud && (checkingRemote || cloudSyncStatus === 'conflict')) || undefined} onInputCapture={(event) => { if ((event.target as Element).closest('[role="dialog"]')) { inputDirty.current = true; inputEpoch.current++ } }}>
-    <AppShell page={page} user={user} mobilePages={data.mobileNavigation?.[user.id]} onMobilePagesChange={ids => {
+    <AppShell page={page} mobilePages={data.mobileNavigation?.[user.id]} onMobilePagesChange={ids => {
       setData(current => ({ ...current, mobileNavigation: { ...current.mobileNavigation, [user.id]: ids } }))
     }} registeredUserCount={cloud ? undefined : appUsers.length} contactsEnabled={Boolean(cloud)} syncStatus={cloud ? cloudSyncStatus : undefined} onRetrySync={() => { if (storageKey && readPendingCloudSave(storageKey)) void flushCloudSave.current(); else void refreshRemoteData.current().catch(() => { remoteRefreshPending.current = true }) }} onPageChange={setPage} onAddMovement={() => setModal({ type: 'movement' })} onLogout={logout}>
       <Suspense fallback={<FeatureLoading />}>{content}</Suspense>

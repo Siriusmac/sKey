@@ -222,3 +222,12 @@ describe('AccountSettings', () => {
     await waitFor(() => expect(cloud.deleteInvitation).toHaveBeenCalledWith('declined'))
   })
 })
+
+it('mantiene profilo e password separati dalle impostazioni app', () => {
+  render(<AccountSettings user={simone} cloud={familySession()} />)
+  expect(screen.getByRole('heading', { name: 'Dati personali' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Accesso e sicurezza' })).toBeTruthy()
+  for (const name of ['Aspetto', 'Notifiche su questo dispositivo', 'Passkey e autenticatore']) {
+    expect(screen.queryByRole('heading', { name })).toBeNull()
+  }
+})
