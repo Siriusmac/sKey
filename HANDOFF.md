@@ -1,21 +1,29 @@
 # Handoff — sKey
 
-Aggiornato il 26 dicembre 2026.
+Aggiornato il 27 dicembre 2026.
 
-## Produzione sKey — 26 dicembre 2026
+## Budget e produzione sKey — 27 dicembre 2026
+
+La percentuale è centrata dentro il quadrante e resta leggibile al passaggio
+della lancetta. Su smartphone i comandi sono a sinistra e il saldo a destra,
+sotto il quadrante. Verifica WebKit con dati simulati a sei larghezze tra
+320 e 1230 px, inclusi valori dello 0%, 50%, 80% e 112%.
+La legenda dei movimenti su desktop usa due colonne quando c’è spazio.
+
+Con Node 26.15.1 usare `NODE_OPTIONS=--no-experimental-webstorage pnpm test`
+per lasciare a jsdom la gestione di localStorage. Superati 450 test, lint
+e `pnpm run cloudflare:check`.
 
 Il progetto Pages di produzione è **skey-app**, distribuzione iniziale
 `1badfd89`. La repository è [Siriusmac/sKey](https://github.com/Siriusmac/sKey).
 Il dominio ufficiale rimane [www.skeyapp.com](https://www.skeyapp.com/).
 Il CNAME www su entrambi i DNS autoritativi di Tophost punta a skey-app.pages.dev.
-Il progetto Pages denominato `skey` è quello precedente. Non pubblicarvi più
-la versione di produzione. Le note datate precedenti descrivono lo storico.
-
-Il vecchio Pages gestisce i link storici e conserva l'accesso all'app
-sull'origine precedente se rileva sessioni o dati locali. Il Worker della
-prima demo offre il download delle copie v1, v2 e v3 dal browser originale.
-Non rimuovere questi indirizzi finché servono al recupero. Le copie locali
-non vengono inviate al server né importate automaticamente.
+Dopo la verifica DNS su cinque resolver, sono stati eliminati definitivamente
+il vecchio Pages `skey` e il Worker della demo. Gli indirizzi precedenti
+non consentono più di recuperare eventuali dati locali non sincronizzati.
+Posta e Supabase sono rimasti invariati. Dopo la dismissione sono stati
+verificati il reindirizzamento al dominio ufficiale, i 46 file pubblici
+della versione `73f165d` e l’avvio in WebKit. Monitoraggio orario concluso.
 
 Nessuna variazione al database, alle identità Supabase o alle chiavi push.
 Conservare il supporto di lettura degli spazi locali precedenti, anche per
