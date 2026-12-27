@@ -2,6 +2,15 @@
 
 Aggiornato il 27 dicembre 2026.
 
+## Movimenti e Bacheca su desktop — 27 dicembre 2026
+
+In Condivise i riquadri affiancati di spese ed entrate distano 18 px.
+In Giro fondi il totale mensile passa da 25 a 36 px sopra i 720 px.
+Da 1011 px il pulsante «Registra rimborso» in Bacheca occupa il 76%
+della larghezza disponibile, fino a 18 rem, con altezza minima di 44 px.
+Controlli in WebKit con dati di esempio a 375, 1024, 1280 e 1440 px.
+Sul telefono restano le dimensioni precedenti. Nessuna migrazione richiesta.
+
 ## Budget e produzione sKey — 27 dicembre 2026
 
 La percentuale è centrata dentro il quadrante e resta leggibile al passaggio

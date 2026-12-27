@@ -515,8 +515,7 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
 .donut-section--compact .donut strong { font-size: 20px; }
 .donut-section--compact .donut-legend > div { grid-template-columns: 9px 1fr 76px; }
 .donut-section--compact .donut-legend small { display: none; }
-.shared-donuts { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-.shared-donuts > section + section { border-left: 1px solid var(--line); }
+.shared-donuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; border-bottom: 1px solid var(--line); }
 .transfer-summary { min-height: 150px; display: flex; align-items: center; justify-content: center; gap: 16px; border-bottom: 1px solid var(--line); }
 .transfer-summary > span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--transfer); background: var(--transfer-soft); }
 .transfer-summary > span svg { width: 22px; }
@@ -524,6 +523,7 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
 .transfer-summary small { color: var(--muted); font-size: 10px; }
 .transfer-summary strong { font: 600 25px/1.15 var(--font); color: var(--transfer); }
 @media (min-width: 721px) {
+  .transfer-summary strong { font-size: 36px; }
   .movements-page .donut-layout { align-items: start; }
   .movements-page > .donut-section .donut-layout {
     grid-template-columns: minmax(0, min(34%, 300px)) minmax(290px, 1fr);
@@ -1073,7 +1073,7 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
   .movement-list--compact.movement-list--editable .movement-row { grid-template-columns: 38px minmax(135px, 1fr) 100px 84px 90px 76px; }
   .movement-row .movement-row__meta:nth-of-type(3), .movement-row .scope-label { display: none; }
   .shared-donuts { grid-template-columns: 1fr; }
-  .shared-donuts > section + section { border-left: 0; border-top: 1px solid var(--line); }
+  .shared-donuts > section + section { border-top: 1px solid var(--line); }
   .tag-reports > section { grid-template-columns: 1fr; }
   .tag-reports .donut-section { border-left: 0; border-top: 1px solid var(--line); }
   .search-report-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

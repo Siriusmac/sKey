@@ -40,6 +40,8 @@
 .home .home-line { margin-bottom: 6px; min-height: 44px; }
 .home-chart > .home-line { margin-bottom: 16px; }
 @media (min-width: 1011px) {
+  .home-primary { width: 76%; max-width: 18rem; min-height: 44px; }
+  .home-primary svg { width: 19px; height: 19px; }
   .home-balance { padding-top: 60px; }
 }
 .home-chart-content { padding: 18px; }
