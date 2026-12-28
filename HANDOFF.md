@@ -1,6 +1,13 @@
 # Handoff — sKey
 
-Aggiornato il 27 dicembre 2026.
+Aggiornato il 28 dicembre 2026.
+
+## Copia di recupero — 28 dicembre 2026
+
+In Impostazioni app, sotto Barra smartphone, compare «Scarica copia» se
+esiste una copia di recupero o un archivio locale. La scheda è stata rimossa
+da Account e famiglie. Restano invariati il formato JSON, il download
+nell’avviso di sincronizzazione e l’esportazione prima di eliminare l’account.
 
 ## Impostazioni app e account — 27 dicembre 2026
 

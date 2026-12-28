@@ -11,14 +11,13 @@ import type { AppData, User } from '../types'
 interface Props {
   user: User
   cloud?: FamilySession
-  onDownloadRecovery?: () => void
   data?: AppData
   personalOnly?: boolean
   defaultMovementAccountId?: string
   onDefaultMovementAccountChange?: (accountId: string) => void
 }
 
-export function AccountSettings({ user, cloud, data, onDownloadRecovery, personalOnly = false, defaultMovementAccountId, onDefaultMovementAccountChange }: Props) {
+export function AccountSettings({ user, cloud, data, personalOnly = false, defaultMovementAccountId, onDefaultMovementAccountChange }: Props) {
   if (!cloud) {
     return <div className="page account-settings-page">
       <PageHeading />
@@ -26,7 +25,6 @@ export function AccountSettings({ user, cloud, data, onDownloadRecovery, persona
         <UserRoundCog />
         <div><h2>{user.name}</h2><p>La gestione dell’account è disponibile quando l’app è collegata al servizio cloud.</p></div>
       </section>
-      {onDownloadRecovery && <RecoveryDownload onDownload={onDownloadRecovery} />}
     </div>
   }
 
@@ -53,7 +51,6 @@ export function AccountSettings({ user, cloud, data, onDownloadRecovery, persona
         {cloud.personalMode ? <PersonalWorkspaceCard /> : cloud.role === 'admin' ? <FamilyAdministration cloud={cloud} /> : <MemberFamilyCard cloud={cloud} />}
         <FamilySwitcher cloud={cloud} />
         <CreateFamily cloud={cloud} />
-        {onDownloadRecovery && <RecoveryDownload onDownload={onDownloadRecovery} />}
         <AccountDeletion cloud={cloud} />
       </div>
     </div>
@@ -447,19 +444,6 @@ function FamilyDeletion({ cloud }: { cloud: FamilySession }) {
       <button type="button" className="button button--danger" disabled={busy || confirmation !== 'ELIMINA'} onClick={() => void remove()}><Trash2 /> Elimina famiglia</button>
     </div> : null}
   </div>
-}
-
-function RecoveryDownload({ onDownload }: { onDownload: () => void }) {
-  return <section className="settings-card">
-    <div className="settings-card__heading">
-      <span><Download /></span>
-      <div>
-        <h2>Copia di recupero</h2>
-        <p>Il file JSON contiene i dati di recupero salvati su questo dispositivo. Potrebbe non includere le ultime modifiche. Conservalo in un luogo sicuro.</p>
-      </div>
-    </div>
-    <button type="button" className="button button--secondary" onClick={onDownload}>Scarica copia</button>
-  </section>
 }
 
 function AccountDeletion({ cloud }: { cloud: FamilySession }) {

@@ -1,4 +1,4 @@
-import { Monitor, Moon, Smartphone, Sun } from 'lucide-react'
+import { Download, Monitor, Moon, Smartphone, Sun } from 'lucide-react'
 import { useContext, useSyncExternalStore } from 'react'
 import { defaults, MobileNavigation } from '../components/mobileNavigation'
 import { getAppearance, getShowAppearanceToggle, setAppearance, setShowAppearanceToggle, subscribeAppearance } from '../lib/appearance'
@@ -6,7 +6,12 @@ import type { FamilySession } from './CloudAccess'
 import { SecurityMethods } from './SecurityMethods'
 import { WebPushSettings } from './WebPushSettings'
 
-export function AppSettings({ security }: Pick<FamilySession, 'security'>) {
+interface Props {
+  security?: FamilySession['security']
+  onDownloadRecovery?: () => void
+}
+
+export function AppSettings({ security, onDownloadRecovery }: Props) {
   return <div className="page account-settings-page">
     <div className="page-heading">
       <div><h1>Impostazioni app</h1><p>Personalizza sKey e gestisci i metodi di accesso.</p></div>
@@ -16,10 +21,26 @@ export function AppSettings({ security }: Pick<FamilySession, 'security'>) {
         <AppearanceSettings />
         <WebPushSettings />
       </div>
-      <BarSettings />
+      <div className="settings-column">
+        <BarSettings />
+        {onDownloadRecovery && <RecoveryDownload onDownload={onDownloadRecovery} />}
+      </div>
       <SecurityMethods api={security} />
     </div>
   </div>
+}
+
+function RecoveryDownload({ onDownload }: { onDownload: () => void }) {
+  return <section className="settings-card">
+    <div className="settings-card__heading">
+      <span><Download /></span>
+      <div>
+        <h2>Copia di recupero</h2>
+        <p>Il file JSON contiene i dati di recupero salvati su questo dispositivo. Potrebbe non includere le ultime modifiche. Conservalo in un luogo sicuro.</p>
+      </div>
+    </div>
+    <button type="button" className="button button--secondary" onClick={onDownload}>Scarica copia</button>
+  </section>
 }
 
 function AppearanceSettings() {

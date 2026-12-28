@@ -340,6 +340,7 @@ export function GuidePage() {
             più famiglie in seguito e avere un ruolo diverso in ciascuna.
           </p>
           <ul>
+            <li>Se sul dispositivo è disponibile una <strong>Copia di recupero</strong>, apri <strong>Impostazioni app</strong> e premi <strong>Scarica copia</strong>. Conserva il file in un luogo sicuro.</li>
             <li>Apri l’ingranaggio e vai a <strong>Passkey e autenticatore</strong> per gestire i metodi di accesso disponibili per il tuo account.</li>
             <li>Da <strong>Impostazioni app</strong> scegli <strong>Notifiche su questo dispositivo</strong> e premi <strong>Attiva notifiche</strong>. Autorizza il browser e invia una prova. Su iPhone e iPad aggiungi prima sKey alla schermata Home e aprila dall’icona. Ripeti su ciascun dispositivo. Gli avvisi delle ricorrenze arrivano fino a tre giorni prima della scadenza.</li>
             <li>Per personalizzare la <strong>Barra smartphone</strong>, apri l’ingranaggio in fondo al menu laterale. Scegli una voce per ciascuna delle quattro posizioni, da sinistra a destra. Se scegli una voce già presente, le due posizioni si scambiano.</li>

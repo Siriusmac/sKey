@@ -137,8 +137,11 @@ describe('cloud save lifecycle on mobile', () => {
     expect(context.cloud?.resumeSnapshotWrites).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('button', { name: /Scarica.*copia/i })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Gestisci account e famiglie' }))
+    await screen.findByRole('heading', { name: 'Account e famiglie' })
+    expect(screen.queryByRole('button', { name: 'Scarica copia' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Impostazioni app' }))
     const download = await screen.findByRole('button', { name: 'Scarica copia' })
-    expect(download.closest('section')?.nextElementSibling?.textContent).toContain('Elimina account')
+    expect(download.closest('section')?.textContent).toContain('Copia di recupero')
   })
 
   it('refreshes personal movements when restoring the installed web app', async () => {
@@ -305,8 +308,11 @@ describe('cloud save lifecycle on mobile', () => {
     expect(screen.queryByText('Salvataggi sospesi per proteggere i dati')).toBeNull()
     expect(screen.queryByRole('button', { name: /Scarica.*copia/i })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Gestisci account e famiglie' }))
+    await screen.findByRole('heading', { name: 'Account e famiglie' })
+    expect(screen.queryByRole('button', { name: 'Scarica copia' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Impostazioni app' }))
     const download = await screen.findByRole('button', { name: 'Scarica copia' })
-    expect(download.closest('section')?.nextElementSibling?.textContent).toContain('Elimina account')
+    expect(download.closest('section')?.textContent).toContain('Copia di recupero')
   })
 
   it('does not clear any old copies if the durable archive fails', async () => {
