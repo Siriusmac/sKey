@@ -178,6 +178,7 @@ export function GuidePage() {
             Per ritrovare una voce di un altro periodo puoi usare <strong>Ricerca e report</strong>.
           </p>
           <ul>
+            <li>Nel menu di ordinamento scegli <strong>Beneficiario</strong> per le spese o <strong>Mittente</strong> per le entrate. In Condivise puoi ordinare insieme i due tipi di nome. Le voci senza nome restano in fondo sia in A–Z sia in Z–A.</li>
             <li>Apri un movimento per controllarne conto, autore, categoria, tag, condivisione e parziali.</li>
             <li>Ogni elenco di movimenti — anche quello filtrato per conto, categoria, beneficiario, mittente o tag — offre all’autore modifica ed eliminazione senza dover ritrovare la voce nello storico.</li>
             <li>Con <strong>Ripeti</strong> nel menu di una tua spesa o entrata apri un nuovo movimento con gli stessi dati e la data di oggi. Puoi correggerlo e confermarlo con “Salva movimento”; con “Annulla” non viene registrato nulla. La ripetizione di una rata crea un movimento indipendente dal piano originale.</li>

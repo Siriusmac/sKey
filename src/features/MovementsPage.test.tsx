@@ -36,6 +36,30 @@ describe('MovementsPage', () => {
     expect(within(order).queryByText(/Categoria/)).toBeNull()
   })
 
+  it('ordina per beneficiario o mittente, con nomi mancanti in fondo e i più recenti a parità di nome', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 6, 31))
+    const data = structuredClone(defaultData)
+    const [food, home, light, salary, , , allowance] = data.movements
+    data.movements = [food, { ...home, beneficiaryId: food.beneficiaryId }, { ...light, beneficiaryId: undefined }, salary, allowance]
+    render(<MovementsPage data={data} user={users[0]} onEdit={vi.fn()} onDelete={vi.fn()} onEditTransfer={vi.fn()} onDeleteTransfer={vi.fn()} />)
+    const order = screen.getByLabelText('Ordina movimenti') as HTMLSelectElement
+    const names = () => screen.getAllByRole('article').map(row => row.querySelector('strong')?.textContent)
+    const select = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    expect(within(order).getByText('Beneficiario · A–Z')).toBeTruthy()
+    fireEvent.change(order, { target: { value: 'counterparty-asc' } })
+    expect(names()).toEqual([home.description, food.description, light.description])
+    select('Entrate')
+    expect(order.selectedOptions[0].textContent).toBe('Mittente · A–Z')
+    expect(names()).toEqual([salary.description, allowance.description])
+    select('Condivise')
+    expect(names()).toEqual([allowance.description, home.description, food.description, light.description])
+    fireEvent.change(order, { target: { value: 'counterparty-desc' } })
+    expect(names()).toEqual([home.description, food.description, allowance.description, light.description])
+    select('Giro fondi')
+    expect(order.value).toBe('date-desc')
+    expect(within(order).queryByText(/Beneficiario|Mittente/)).toBeNull()
+  })
+
   it('inizializza il filtro sul mese locale corrente', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 6, 31, 23, 30))
     expect(renderPage().value).toBe('2026-07')

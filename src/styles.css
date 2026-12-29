@@ -49,11 +49,11 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; }
 .brand__name { font: 400 26px/1.1 Caprasimo, Georgia, serif; letter-spacing: -.03em; }
 .brand--compact .brand__mark { width: 46px; height: 46px; }
 
-.app-shell { min-height: 100vh; display: grid; grid-template-columns: 230px minmax(0, 1fr); background: var(--bg); }
+.app-shell { --sidebar-width: 220px; min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); background: var(--bg); }
 .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 40; padding: 10px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 .page-content { scroll-margin-block-start: 86px; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: 230px; min-height: 0; border: 0; border-inline-end: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; overflow: hidden; z-index: 30; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); min-height: 0; border: 0; border-inline-end: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; overflow: hidden; z-index: 30; }
 .sidebar__top { min-height: 84px; padding-block: 10px; flex-shrink: 0; display: flex; align-items: center; padding-inline: 28px; border-bottom: 1px solid var(--accent-dark); background: var(--accent); color: white; }
 .sidebar__brand { min-width: 0; }
 .sidebar__top .brand__mark { margin-block: 2.5px; }
@@ -69,7 +69,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; }
 .nav-item[aria-current='page'] { color: var(--accent-dark); background: var(--accent-soft); font-weight: 700; }
 .nav-item[aria-current='page'] svg { color: var(--accent-dark); }
 .sidebar__preferences { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; margin-bottom: 6px; }
-.sidebar__preferences .nav-item { justify-content: center; }
+.sidebar__footer .nav-item { justify-content: center; }
 .sidebar__footer { flex-shrink: 0; margin-top: auto; padding: 10px; border-top: 1px solid var(--line); }
 .drawer:not([open]) { display: none; }
 .drawer:modal { overscroll-behavior: contain; }
@@ -1054,9 +1054,8 @@ button.sync-indicator { cursor: pointer; font: inherit; font-size: 9px; font-wei
 @media (max-width: 1000px) {
   .account-delete-form { grid-template-columns: 1fr 1fr; }
   .account-delete-form > label { grid-column: 1 / -1; }
-  .app-shell { grid-template-columns: 84px minmax(0,1fr); }
-  .sidebar { width: 84px; }
-  .sidebar__top { padding: 0 15px 0 13px; }
+  .app-shell { --sidebar-width: 74px; }
+  .sidebar__top { padding: 0 10px 0 8px; }
   .sidebar__top .brand__mark { width: 56px; height: 56px; }
   .sidebar .brand__name, .sidebar .app-usage, .nav-item span { display: none; }
   .nav-item { justify-content: center; padding: 0; }

@@ -8,6 +8,8 @@ import { movementAllocations, movementHasSharedPortion, movementsForMonth, share
 import { formatDate, formatMoney, selectableMonths, todayISO } from '../lib/format'
 import type { AppData, Movement, Transfer, User } from '../types'
 
+const byName = new Intl.Collator('it', { sensitivity: 'base' })
+
 interface Props {
   data: AppData
   user: User
@@ -23,11 +25,17 @@ export function MovementsPage({ data, user, onEdit, onRepeat, onDelete, onEditTr
   const [month, setMonth] = useState(() => todayISO().slice(0, 7))
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('date-desc')
-  const order = section === 'transfer' && sort.startsWith('category') ? 'date-desc' : sort
+  const order = section === 'transfer' && (sort.startsWith('category') || sort.startsWith('counterparty')) ? 'date-desc' : sort
   const direction = order.endsWith('asc') ? 1 : -1
   const familyAccounts = new Set(data.accounts.filter(account => account.scope === 'family').map(account => account.id))
   const amount = (item: Movement) => section === 'shared' && !familyAccounts.has(item.accountId)
     ? sharedMovementAmount(item) : item.amount
+  const counterpartyLabel = section === 'income' ? 'Mittente' : section === 'shared' ? 'Beneficiario / mittente' : 'Beneficiario'
+  const beneficiaries = new Map(data.beneficiaries.map(entry => [entry.id, entry.name]))
+  const senders = new Map(data.senders.map(entry => [entry.id, entry.name]))
+  const counterparty = (item: Movement) => (item.type === 'income'
+    ? senders.get(item.senderId ?? '')
+    : beneficiaries.get(item.beneficiaryId ?? ''))?.trim() ?? ''
   const categoryNames = new Map(data.categories.map(category => [category.id, category.name]))
   const categoryName = (item: Movement) => movementAllocations(item)
     .map(part => categoryNames.get(part.categoryId) ?? 'Senza categoria').join(' · ')
@@ -35,7 +43,13 @@ export function MovementsPage({ data, user, onEdit, onRepeat, onDelete, onEditTr
     const newest = b.date.localeCompare(a.date)
     if (order.startsWith('date')) return -direction * newest
     if ('type' in a && 'type' in b) {
-      if (order.startsWith('category')) return direction * categoryName(a).localeCompare(categoryName(b), 'it', { sensitivity: 'base' }) || newest
+      if (order.startsWith('category')) return direction * byName.compare(categoryName(a), categoryName(b)) || newest
+      if (order.startsWith('counterparty')) {
+        const left = counterparty(a)
+        const right = counterparty(b)
+        if (!left || !right) return left ? -1 : right ? 1 : newest
+        return direction * byName.compare(left, right) || newest
+      }
       return direction * (amount(a) - amount(b)) || newest
     }
     return direction * (a.amount - b.amount) || newest
@@ -56,8 +70,8 @@ export function MovementsPage({ data, user, onEdit, onRepeat, onDelete, onEditTr
     .filter((item) => section === 'shared' ? movementHasSharedPortion(data, item) : item.type === section)
     .filter((item) => {
       const category = movementAllocations(item).map((allocation) => data.categories.find((entry) => entry.id === allocation.categoryId)?.name ?? '').join(' ')
-      const beneficiary = data.beneficiaries.find((entry) => entry.id === item.beneficiaryId)?.name ?? ''
-      const sender = data.senders.find((entry) => entry.id === item.senderId)?.name ?? ''
+      const beneficiary = beneficiaries.get(item.beneficiaryId ?? '') ?? ''
+      const sender = senders.get(item.senderId ?? '') ?? ''
       const missingCounterparty = item.type === 'income' && !item.senderId ? 'nessun mittente' : item.type === 'expense' && !item.beneficiaryId ? 'nessun beneficiario' : ''
       const tag = movementAllocations(item).flatMap((allocation) => allocation.tagIds)
         .map((tagId) => data.tags.find((entry) => entry.id === tagId)?.name ?? '').join(' ')
@@ -92,6 +106,8 @@ export function MovementsPage({ data, user, onEdit, onRepeat, onDelete, onEditTr
           {section !== 'transfer' && <>
             <option value="category-asc">Categoria · A–Z</option>
             <option value="category-desc">Categoria · Z–A</option>
+            <option value="counterparty-asc">{counterpartyLabel} · A–Z</option>
+            <option value="counterparty-desc">{counterpartyLabel} · Z–A</option>
           </>}
         </select></label>
         <label className="search-field"><Search /><input aria-label="Cerca nei movimenti del mese" placeholder={section === 'transfer' ? 'Cerca giro fondi o conto' : 'Cerca movimento o tag'} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
