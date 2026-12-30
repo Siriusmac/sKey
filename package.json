@@ -33,7 +33,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "latest",
     "vitest": "latest",
-    "wrangler": "^4.113.0"
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@10.14.0"
 }
